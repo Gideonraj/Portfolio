@@ -1,0 +1,72 @@
+# Nginx Production Server Block Example for gideonraj.com
+# Place in /etc/nginx/sites-available/gideonraj.com and symlink to sites-enabled/
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name gideonraj.com www.gideonraj.com;
+    return 301 https://gideonraj.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.gideonraj.com;
+
+    # SSL Certificates (e.g. Let's Encrypt Certbot)
+    ssl_certificate /etc/letsencrypt/live/gideonraj.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gideonraj.com/privkey.pem;
+
+    return 301 https://gideonraj.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name gideonraj.com;
+
+    # Root pointing to the deployed React build
+    root /var/www/gideonraj.com/dist;
+    index index.html;
+
+    # SSL Certificates
+    ssl_certificate /etc/letsencrypt/live/gideonraj.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/gideonraj.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # Security Headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+
+    # Uploads directory
+    location /uploads/ {
+        alias /var/www/gideonraj.com/backend/uploads/;
+        expires 30d;
+        add_header Cache-Control "public, no-transform";
+    }
+
+    # API Proxy to PHP-FPM
+    location /api/ {
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/gideonraj.com/backend/api/index.php;
+        fastcgi_param REQUEST_URI $request_uri;
+        fastcgi_param APP_ENV production;
+    }
+
+    # React Single Page Application (SPA) routing
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Static assets cache
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|webp|woff|woff2)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}

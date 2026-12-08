@@ -1,0 +1,15 @@
+# Disable Directory Browsing
+Options -Indexes
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Portfolie/backend/
+
+    # Allow direct access to uploaded files in uploads/
+    RewriteCond %{REQUEST_URI} ^/Portfolie/backend/uploads/.*$ [NC]
+    RewriteRule ^ - [L]
+
+    # Route all API calls to api/index.php
+    RewriteRule ^api/?(.*)$ api/index.php?request_uri=$1 [QSA,L]
+</IfModule>

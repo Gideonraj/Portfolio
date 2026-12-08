@@ -1,0 +1,50 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Artisan CLI Compatibility Utility for Core PHP MVC
+ * Allows standard developer CLI commands:
+ *   - php artisan db:seed
+ *   - php artisan migrate
+ *   - php artisan serve
+ *   - php artisan make:admin
+ */
+
+$command = $argv[1] ?? 'help';
+$option  = $argv[2] ?? '';
+
+switch ($command) {
+    case 'db:seed':
+    case 'seed':
+        require_once __DIR__ . '/scripts/seed.php';
+        break;
+
+    case 'migrate':
+        require_once __DIR__ . '/scripts/seed.php';
+        break;
+
+    case 'serve':
+        $host = '127.0.0.1';
+        $port = '8000';
+        echo "\n[✓] Starting Core PHP development server on http://$host:$port\n";
+        echo "    Press Ctrl+C to stop.\n\n";
+        passthru("php -S $host:$port " . __DIR__ . "/router.php");
+        break;
+
+    case 'make:admin':
+    case 'admin':
+        require_once __DIR__ . '/scripts/create_admin.php';
+        break;
+
+    case 'help':
+    default:
+        echo "\n=======================================================\n";
+        echo "  Portfolio CLI Tools (Core PHP 8.2 MVC Architecture)\n";
+        echo "=======================================================\n\n";
+        echo "Available Commands:\n";
+        echo "  php artisan db:seed      Populate MySQL tables with sample seed records\n";
+        echo "  php artisan migrate      Execute database schema migrations\n";
+        echo "  php artisan serve        Start local PHP development server (127.0.0.1:8000)\n";
+        echo "  php artisan make:admin   Create or update an administrator account\n";
+        echo "  php artisan help         Display this help message\n\n";
+        break;
+}

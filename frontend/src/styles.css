@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* PRIMARY 4-COLOR PALETTE */
+  --primary-dark: #222831;
+  --secondary-dark: #393E46;
+  --accent-yellow: #FFD369;
+  --accent-yellow-hover: #F5C44B;
+  --light-bg: #EEEEEE;
+
+  /* LIGHT SECTION PALETTE (#EEEEEE) */
+  --light-heading: #222831;
+  --light-text: #393E46;
+  --light-card: #FFFFFF;
+  --light-border: #DFDFDF;
+
+  /* DARK SECTION PALETTE (#222831) */
+  --dark-bg: #222831;
+  --dark-heading: #FFFFFF;
+  --dark-text: #EEEEEE;
+  --dark-card: #393E46;
+  --dark-border: #4E5561;
+  --dark-accent: #FFD369;
+
+  /* BUTTONS & ACCENTS */
+  --btn-primary: #FFD369;
+  --btn-primary-text: #222831;
+  --btn-primary-hover: #F5C44B;
+  --accent-highlight: #FFD369;
+
+  /* Compat mappings */
+  --bg-primary: #EEEEEE;
+  --bg-secondary: #E5E5E5;
+  --dark-primary: #222831;
+  --text-primary: #222831;
+  --text-secondary: #393E46;
+  --text-muted: #687282;
+}
+
+@layer base {
+  body {
+    background-color: var(--light-bg);
+    color: var(--primary-dark);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: inherit;
+    letter-spacing: -0.03em;
+  }
+
+  /* Custom Smooth Scrollbar with Charcoal & Warm Yellow */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #222831;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #FFD369;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F5C44B;
+  }
+}
+
+@layer components {
+  .card-premium {
+    @apply bg-white border border-[#DFDFDF] rounded-3xl shadow-card transition-all duration-300;
+  }
+
+  .card-hover-effect {
+    @apply hover:shadow-card-hover hover:-translate-y-1 hover:border-[#FFD369] transition-all duration-300;
+  }
+
+  .badge-soft {
+    @apply px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase;
+  }
+
+  .editorial-pill {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider bg-white text-[#222831] border border-[#DFDFDF];
+  }
+
+  .editorial-title {
+    @apply text-4xl sm:text-6xl lg:text-7xl font-black font-heading tracking-tight leading-[1.05] text-[#222831];
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 40s linear infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float-1 { animation: float1 5s ease-in-out infinite; }
+.animate-float-2 { animation: float2 6.5s ease-in-out infinite 0.8s; }
+.animate-float-3 { animation: float3 5.5s ease-in-out infinite 1.6s; }
+.animate-float-4 { animation: float4 7s ease-in-out infinite 2.4s; }
+
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 9s ease-in-out infinite;
+}
+
+/* ========================================================= */
+/* REUSABLE SECTION BACKGROUND GRIDS                         */
+/* ========================================================= */
+
+/* Section 01 & 05: Minimal Dot Grid on Light (#EEEEEE) */
+.light-dot-grid {
+  background-color: #EEEEEE;
+  background-image: radial-gradient(circle, rgba(57, 62, 70, 0.10) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  background-position: 0 0;
+}
+
+/* Section 02: Dark Technical Grid on Dark (#222831) */
+.dark-technical-grid {
+  background-color: #222831;
+  background-image: 
+    linear-gradient(to right, rgba(238, 238, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 238, 238, 0.05) 1px, transparent 1px);
+  background-size: 45px 45px;
+  background-position: 0 0;
+}
+
+/* Section 03: Fine Engineering Blueprint Grid on Light (#EEEEEE) */
+.engineering-grid {
+  background-color: #EEEEEE;
+  background-image: 
+    linear-gradient(to right, rgba(57, 62, 70, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 62, 70, 0.07) 1px, transparent 1px);
+  background-size: 35px 35px;
+  background-position: 0 0;
+}
+
+/* Section 04: Radial Glow Grid on Light (#EEEEEE) */
+.radial-glow-grid {
+  background-color: #EEEEEE;
+  background-image: radial-gradient(circle, rgba(57, 62, 70, 0.09) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  background-position: 0 0;
+}
+
+/* Section 06: Dark Technical Grid with Yellow Accents on Dark (#222831) */
+.dark-technical-grid-accent {
+  background-color: #222831;
+  background-image: 
+    linear-gradient(to right, rgba(238, 238, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 238, 238, 0.05) 1px, transparent 1px);
+  background-size: 45px 45px;
+  background-position: 0 0;
+}
+
+/* Responsive grid spacing */
+@media (max-width: 640px) {
+  .light-dot-grid {
+    background-size: 20px 20px;
+  }
+  .dark-technical-grid {
+    background-size: 32px 32px;
+  }
+  .engineering-grid {
+    background-size: 24px 24px;
+  }
+  .radial-glow-grid {
+    background-size: 20px 20px;
+  }
+  .dark-technical-grid-accent {
+    background-size: 32px 32px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "gideon-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:static": "npm --prefix frontend run build:static"
+  }
+}

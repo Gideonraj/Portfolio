@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /backend/
+
+Sitemap: http://localhost/Portfolie/sitemap.xml

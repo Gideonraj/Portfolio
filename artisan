@@ -1,0 +1,8 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Root Artisan CLI Forwarder
+ * Forwards commands into backend/artisan
+ */
+
+require_once __DIR__ . '/backend/artisan';
